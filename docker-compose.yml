@@ -1,0 +1,12 @@
+services:
+  photo-hub:
+    # 将 YOUR_GITHUB_USER 替换为你的 GitHub 用户名（全部小写）
+    image: ghcr.io/YOUR_GITHUB_USER/photo-hub:latest
+    container_name: photo-hub
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
